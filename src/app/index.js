@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import BannerPromo from '@/components/BannerPromo';
 import KartuProduk from '@/components/KartuProduk';
 import { WARNA } from '@/constants/warna';
 import { DAFTAR_PRODUK } from '@/data/produk';
@@ -9,7 +10,8 @@ export default function Beranda() {
         <ScrollView style={styles.layar} contentContainerStyle={styles.isi}>
             <Text style={styles.sapaan}>Halo, selamat datang 👋</Text>
             <Text style={styles.judul}>Temukan produk favoritmu</Text>
-
+            <BannerPromo judul="Diskon Akhir Pekan"
+                keterangan="Hemat hingga 30% untuk produk pilihan" />
             <View style={styles.grid}>
                 {DAFTAR_PRODUK.map((produk) => (
                     <KartuProduk key={produk.id} produk={produk} />
@@ -21,7 +23,6 @@ export default function Beranda() {
 const styles = StyleSheet.create({
     layar: {
         flex: 1,
-        padding: 16,
     },
     isi: {
         padding: 16,
